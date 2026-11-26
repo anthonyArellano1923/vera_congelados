@@ -29,3 +29,6 @@ dist-ssr
 # fuente única en webs/.claude/agents) y memoria local de agentes: locales por
 # máquina, no se versionan (mismo criterio que en el resto de proyectos de webs/).
 .claude/
+
+# Material del cliente: queda local (repo público; capturas con datos de terceros)
+base_knowledge/

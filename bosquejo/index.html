@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vera Congelados, tu batido ya viene picado</title>
+  <meta name="description" content="Packs de fruta y verdura picada y congelada, listos para la licuadora. Pedidos por WhatsApp en Santiago de Chile.">
+  <!-- Link previews (WhatsApp, Instagram, Facebook). -->
+  <meta property="og:title" content="Vera Congelados">
+  <meta property="og:description" content="Tu batido ya viene picado. Packs de fruta y verdura congelada, pedidos por WhatsApp.">
+  <meta property="og:image" content="https://anthonyarellano1923.github.io/vera_congelados/img/compartir.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta name="theme-color" content="#e8f6fb">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" href="fonts/chubbo-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <!-- Nav: the logo kept on its own white circle, as on Instagram; one action. -->
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="sticker sticker--nav" href="#main" aria-label="Vera Congelados, inicio">
+        <img src="img/logo-vera-congelados.png" width="774" height="403" alt="">
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="#packs">Packs</a></li>
+          <li><a href="#armado">Cómo se arma</a></li>
+          <li><a href="#pedir">Pedir</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary" href="https://wa.me/56981452362">Pedir por WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the headline large on the frost, two bags tossed on the right like on the counter. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Tu batido ya viene picado.</h1>
+          <p class="lead">Packs de fruta y verdura congelada para cada momento del día.</p>
+          <div class="actions">
+            <a class="btn btn--primary btn--big" href="https://wa.me/56981452362">Pedir por WhatsApp</a>
+            <a class="btn btn--quiet btn--big" href="#packs">Ver los packs</a>
+          </div>
+        </div>
+        <div class="hero__pile">
+          <figure class="bag bag--back" data-slot="hero-2" data-alt="Fruta entera de colores: mangos, manzanas verdes, foto vertical">
+            <img src="img/fruta-entera.jpg" width="1320" height="559" alt="Mangos maduros en su caja, junto a manzanas verdes" style="object-position: 88% 50%" fetchpriority="high">
+          </figure>
+          <figure class="bag bag--front" data-slot="hero" data-alt="Packs verdes armados, vistos desde arriba">
+            <img src="img/packs-verdes.jpg" width="1320" height="1111" alt="Bolsas con espinaca, piña, manzana verde y pepino" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The packs: one colour field per pack, the colour of what is inside.
+         Card states for the catalogue: .pack--agotado (sold out) and a pack without
+         photo shows .pack__big (its ingredients as type) instead of .pack__photo. -->
+    <section class="packs" id="packs" aria-labelledby="packs-title">
+      <div class="container">
+        <div class="packs__head">
+          <h2 id="packs-title">Un color por pack</h2>
+          <p class="seal">Calidad congelada, sabor garantizado</p>
+        </div>
+        <ul class="packs__grid">
+          <li class="pack pack--verde">
+            <h3>Detox Verde Energético</h3>
+            <ul class="chips" aria-label="Ingredientes">
+              <li>Piña</li><li>Manzana verde</li><li>Pepino</li><li>Espinaca</li><li>Jengibre</li>
+            </ul>
+            <figure class="pack__photo" data-slot="pack-verde" data-alt="Un pack Detox Verde Energético solo, de frente">
+              <img src="img/packs-verdes.jpg" width="1320" height="1111" alt="Packs verdes con espinaca, piña y manzana" style="object-position: 30% 70%" loading="lazy">
+            </figure>
+            <p class="pack__format num">150 g</p>
+          </li>
+          <li class="pack pack--power">
+            <h3>Detox Power</h3>
+            <ul class="chips" aria-label="Ingredientes">
+              <li>Betarraga</li><li>Zanahoria</li><li>Naranja</li>
+            </ul>
+            <p class="pack__big" aria-hidden="true">Betarraga, zanahoria, naranja.</p>
+            <p class="pack__format num">150 g</p>
+          </li>
+          <li class="pack pack--berry">
+            <h3>Vera Berry</h3>
+            <ul class="chips" aria-label="Ingredientes">
+              <li>Frutilla</li><li>Arándano</li>
+            </ul>
+            <figure class="pack__photo" data-slot="pack-berry" data-alt="Un pack Vera Berry solo, de frente">
+              <img src="img/vera-berry.jpg" width="1320" height="1391" alt="Pack de frutilla y arándano congelados" style="object-position: 50% 62%" loading="lazy">
+            </figure>
+            <p class="pack__format"><span class="fill" data-fill="formato">formato por confirmar</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How a pack is made: three photographs in a loose row, the numbers set large. -->
+    <section class="armado" id="armado" aria-labelledby="armado-title">
+      <div class="container">
+        <h2 id="armado-title">Así se arma cada bolsa</h2>
+        <ol class="armado__row">
+          <li class="paso">
+            <figure class="paso__photo" data-slot="paso-1" data-alt="Fruta y verdura entera sobre la mesa">
+              <img src="img/fruta-entera.jpg" width="1320" height="559" alt="Manzanas verdes, espinaca y betarragas enteras" style="object-position: 20% 50%" loading="lazy">
+            </figure>
+            <h3>Llega entera</h3>
+          </li>
+          <li class="paso">
+            <figure class="paso__photo" data-slot="paso-2" data-alt="Fruta picada entrando a sus bolsas">
+              <img src="img/fruta-picada.jpg" width="1320" height="911" alt="Manzana verde y piña picadas en bolsas" loading="lazy">
+            </figure>
+            <h3>Se pica y se embolsa</h3>
+          </li>
+          <li class="paso">
+            <figure class="paso__photo" data-slot="paso-3" data-alt="Packs con sticker en la congeladora">
+              <img src="img/congeladora.jpg" width="1320" height="602" alt="Packs de fruta con sticker guardados en la congeladora" style="object-position: 75% 50%" loading="lazy">
+            </figure>
+            <h3>Se congela</h3>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- The brand's own line, on the strawberry field. -->
+    <section class="frase" aria-label="Lo que dice la marca">
+      <div class="container">
+        <p class="frase__line">Comer bien también es quererte.</p>
+      </div>
+    </section>
+
+    <!-- The close: the number itself is the offer. -->
+    <section class="pedir" id="pedir" aria-labelledby="pedir-title">
+      <div class="container pedir__grid">
+        <div class="pedir__text">
+          <h2 id="pedir-title">Escríbenos y armamos tu pedido</h2>
+          <p class="lead">Nos dices qué packs quieres y coordinamos la entrega en <span class="fill" data-fill="comunas">comunas por confirmar</span>.</p>
+        </div>
+        <div class="pedir__card">
+          <a class="pedir__number num" href="https://wa.me/56981452362">+56 9 8145 2362</a>
+          <div class="actions">
+            <a class="btn btn--primary btn--big" href="https://wa.me/56981452362">Abrir WhatsApp</a>
+            <a class="btn btn--quiet btn--big" href="https://ig.me/m/veracongelados.cl">Escribir por Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="container pie__row">
+      <span class="sticker sticker--pie">
+        <img src="img/logo-vera-congelados.png" width="774" height="403" alt="Vera Congelados" loading="lazy">
+      </span>
+      <p class="pie__line">¡Seguimos creciendo juntos!</p>
+      <ul class="pie__links">
+        <li><a href="https://www.instagram.com/veracongelados.cl/">Instagram</a></li>
+        <li><a href="https://wa.me/56981452362">WhatsApp</a></li>
+      </ul>
+    </div>
+    <p class="container pie__legal">Vera Congelados, Santiago de Chile. Propuesta de diseño con fotos de su Instagram.</p>
+  </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
