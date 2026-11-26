@@ -1,0 +1,31 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Dependencias y builds
+node_modules
+dist
+dist-ssr
+*.local
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Temporales
+.tmp/
+.DS_Store
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.sw?
+
+# Equipo de agentes (enlazado vía /Users/anthonyarellano/Dev/webs/link-equipo.sh,
+# fuente única en webs/.claude/agents) y memoria local de agentes: locales por
+# máquina, no se versionan (mismo criterio que en el resto de proyectos de webs/).
+.claude/
