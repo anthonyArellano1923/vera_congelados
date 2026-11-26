@@ -1,0 +1,138 @@
+/* Hallmark · shape: Fruit fields (each section takes the colour of a fruit) · genre: playful · theme: custom · job: buy · idea: "Cada pack se ve del color de lo que trae adentro, como abrir la congeladora" · vibe: "jugoso, frío, colorido, cercano, con energía"
+ * paper: oklch(96.5% 0.018 215) · accent: oklch(45% 0.15 140) · display: Chubbo (self-hosted) · body: Onest · hero: the headline large on frost, two bags tossed on the right, settling in once · nav: logo on its white circle, two links, one action · footer: sticker and closing line · imagery: photographs, the client's own (Instagram crops) 5 · signature: the three packs as three colour fields, one per fruit
+ * axes: light/rounded-sans/chromatic-green · posture: full-palette (frost field, fruit fields, green signal, dark green ink) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V5 · weakest: R, four fruit colours on one page; each one belongs to a pack or a section and never two on one screen */
+/* Hallmark · dismissed F20 · the three steps sit in one row of three at 1440; the middle one is offset 40px down on purpose, read as a second row */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ---------- Type ---------- */
+
+h1, h2, h3 { font-weight: var(--display-weight); letter-spacing: var(--tracking-display); color: inherit; }
+h1 { font-size: clamp(3.25rem, 6.4vw, 7rem); line-height: 0.95; max-width: 9ch; }
+h2 { font-size: clamp(2.25rem, 4.2vw, 4.25rem); line-height: 1; max-width: 16ch; }
+h3 { font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.05; }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 38ch; }
+body { font-weight: 400; }
+
+/* ---------- Controls ---------- */
+
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-lg); border: 2px solid var(--color-ink); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--quiet { background: var(--color-paper); }
+.btn--big { min-height: 52px; padding: 0 var(--space-xl); font-size: var(--text-lg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+a:hover { text-decoration-thickness: 2px; }
+
+/* The logo lives on a white circle, as it does on Instagram (it was drawn for white). */
+.sticker { display: grid; place-items: center; flex-shrink: 0; aspect-ratio: 1; border-radius: 50%; background: var(--color-sticker); }
+.sticker img { width: 78%; height: auto; }
+.sticker--nav { width: 88px; }
+.sticker--pie { width: 160px; }
+
+/* ---------- Nav ---------- */
+
+.nav { padding-block: var(--space-md); }
+.nav__row { display: flex; align-items: center; gap: var(--space-xl); }
+.nav__row nav { margin-left: auto; }
+.nav__links { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.nav__links a { font-weight: 600; text-decoration: none; }
+.nav__links a:hover { text-decoration: underline; }
+
+/* ---------- Hero ---------- */
+
+.hero { display: grid; align-items: center; min-height: calc(100svh - 120px); padding-block: var(--space-lg) var(--space-2xl); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-xl); align-items: center; }
+.hero__text { display: grid; gap: var(--space-lg); }
+.hero__text .lead { color: var(--color-ink-2); }
+.hero__pile { position: relative; min-height: min(640px, 72svh); }
+.bag { position: absolute; margin: 0; border-radius: var(--radius-photo); overflow: hidden; border: 6px solid var(--color-sticker); }
+.bag > img { width: 100%; height: 100%; object-fit: cover; }
+.bag--front { left: 0; bottom: 0; width: 72%; aspect-ratio: 5 / 4; transform: rotate(-4deg); z-index: 2; --tilt: -4deg; animation: bag-in 700ms var(--ease-out) 120ms both; }
+.bag--back { right: 0; top: 0; width: 52%; aspect-ratio: 4 / 5; transform: rotate(5deg); z-index: 1; --tilt: 5deg; animation: bag-in 700ms var(--ease-out) both; }
+@keyframes bag-in { from { opacity: 0; transform: translateY(24px) rotate(0deg); } to { opacity: 1; transform: translateY(0) rotate(var(--tilt)); } }
+.packs__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xl); margin-bottom: var(--space-2xl); }
+.packs__head h2 { margin: 0; }
+.seal { display: grid; place-items: center; width: 168px; aspect-ratio: 1; padding: var(--space-lg); border-radius: 50%; background: var(--fruit-mango); color: var(--fruit-mango-ink); font: var(--display-weight) var(--text-lg)/1.05 var(--font-display); text-align: center; transform: rotate(8deg); }
+
+/* ---------- Packs: one colour field per pack ---------- */
+
+.packs { padding-block: var(--space-3xl) var(--section-gap-s); }
+.packs__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin: 0; padding: 0; list-style: none; }
+.pack { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--space-lg); min-height: 620px; padding: var(--space-xl); border-radius: var(--radius-card); transition: transform var(--dur-short) var(--ease-out); }
+.pack:hover { transform: rotate(-1deg); }
+.pack--verde { background: var(--fruit-verde); color: var(--fruit-verde-ink); }
+.pack--power { background: var(--fruit-power); color: var(--fruit-power-ink); }
+.pack--berry { background: var(--fruit-berry); color: var(--fruit-berry-ink); }
+.pack--agotado { opacity: 0.6; }
+.pack--agotado .pack__photo > img { filter: grayscale(0.7); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.chips li { padding: var(--space-2xs) var(--space-sm); border: 2px solid currentColor; border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; }
+.pack__photo { position: relative; margin: 0; min-height: 260px; border-radius: var(--radius-photo); }
+.pack__photo > img { border-radius: var(--radius-photo); }
+.pack__big { align-self: center; font: var(--display-weight) clamp(2rem, 3vw, 3rem)/1 var(--font-display); }
+.pack__format { font: var(--display-weight) var(--text-2xl)/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+
+/* ---------- Armado: three photos in a loose row ---------- */
+
+.armado { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+.armado h2 { margin-bottom: var(--space-2xl); }
+.armado__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.paso { counter-increment: paso; display: grid; gap: var(--space-md); }
+.paso:nth-child(2) { transform: translateY(var(--space-xl)); }
+.paso__photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius-photo); border: 6px solid var(--color-sticker); }
+.paso:nth-child(odd) .paso__photo { transform: rotate(-2deg); }
+.paso:nth-child(even) .paso__photo { transform: rotate(2deg); }
+.paso h3::before { content: counter(paso); display: block; margin-bottom: var(--space-2xs); font-size: clamp(3rem, 5vw, 5rem); line-height: 0.9; color: var(--color-ice); }
+
+/* ---------- Frase: the brand's line on the strawberry field ---------- */
+
+.frase { padding-block: var(--section-gap-s); background: var(--fruit-berry); color: var(--fruit-berry-ink); }
+.frase__line { max-width: 17ch; font: var(--display-weight) clamp(3rem, 8.4vw, 9rem)/0.95 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+
+/* ---------- Pedir: the number is the offer ---------- */
+
+.pedir { padding-block: var(--section-gap); }
+.pedir__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-xl); align-items: center; }
+.pedir__text { display: grid; gap: var(--space-lg); }
+.pedir__card { display: grid; gap: var(--space-xl); padding: var(--space-2xl); border-radius: var(--radius-card); background: var(--fruit-verde); color: var(--fruit-verde-ink); }
+.pedir__number { font: var(--display-weight) clamp(1.625rem, 4.6vw, 4.5rem)/1 var(--font-display); text-decoration: none; white-space: nowrap; }
+.pedir__number:hover { text-decoration: underline; }
+.fill { display: inline-block; padding: 0.3em 0.6em; border: 2px dashed currentColor; border-radius: var(--space-xs); font: 600 var(--text-sm)/1.3 var(--font-body); color: inherit; }
+
+/* ---------- Footer ---------- */
+
+.pie { padding-block: var(--space-2xl) var(--space-xl); background: var(--color-ink); color: var(--color-paper); }
+.pie__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xl); }
+.pie__line { flex: 1; font: var(--display-weight) var(--text-section)/1 var(--font-display); text-wrap: balance; }
+.pie__links { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.pie__links a { font-weight: 600; }
+.pie a:focus-visible { outline-color: var(--fruit-verde); }
+.pie__legal { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-paper-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bag { animation: none; }
+  .btn, .pack { transition: none; }
+  .btn:hover, .pack:hover { transform: none; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 60rem) {
+  .nav__row nav { display: none; }
+  .nav__row .btn { margin-left: auto; }
+  .sticker--nav { width: 72px; }
+  .hero__grid, .pedir__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; }
+  .hero__pile { min-height: 380px; }
+  .packs__grid, .armado__row { grid-template-columns: minmax(0, 1fr); }
+  .pack { min-height: 0; }
+  .paso:nth-child(2) { transform: none; }
+  .pedir__card { padding: var(--space-xl); }
+}
